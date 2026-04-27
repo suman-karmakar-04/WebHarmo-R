@@ -1,0 +1,79 @@
+/* ================================
+   Global Design Tokens & Reset
+================================ */
+:root {
+  /* Colors */
+  --wood-dark:      #2C1008;
+  --wood-mid:       #4A1A0A;
+  --wood-light:     #7B3A1A;
+  --wood-highlight: #A05030;
+  --brass-gold:     #C9A84C;
+  --brass-light:    #E8C96A;
+  --brass-dark:     #8A6820;
+
+  --ivory:          #F5F0E8;
+  --ivory-pressed:  #E8E0D0;
+  --ivory-shadow:   #C8B89A;
+  --ebony:          #1A1008;
+  --ebony-pressed:  #2A1810;
+  --ebony-highlight:#3A2818;
+
+  --bg-deep:        #0D0604;
+  --bg-panel:       rgba(20, 8, 3, 0.85);
+  --text-light:     #F5EDD8;
+  --text-muted:     #A08060;
+  --text-gold:      #C9A84C;
+
+  --active-glow:    #FFD700;
+  --active-glow-rgb: 255, 215, 0;
+
+  /* Spacing */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* Transitions */
+  --trans-fast: 80ms ease;
+  --trans-med:  160ms ease;
+  --trans-slow: 320ms ease;
+
+  /* Shadows */
+  --shadow-key:   0 4px 12px rgba(0,0,0,0.6);
+  --shadow-body:  0 20px 60px rgba(0,0,0,0.8), 0 4px 20px rgba(0,0,0,0.9);
+  --shadow-inset: inset 0 2px 8px rgba(0,0,0,0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  min-height: 100dvh;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg-deep);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(100,40,10,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(80,20,5,0.2) 0%, transparent 60%);
+  color: var(--text-light);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--wood-dark); }
+::-webkit-scrollbar-thumb { background: var(--brass-dark); border-radius: 3px; }
+
+/* Utility */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); border: 0;
+}

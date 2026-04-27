@@ -1,0 +1,128 @@
+/* ================================
+   Harmonium Body / Shell
+================================ */
+.harmonium-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100dvh;
+  padding: 24px 16px 48px;
+  gap: 20px;
+}
+
+/* ---------- Header ---------- */
+.harmonium-header {
+  text-align: center;
+  padding: 8px 0;
+}
+
+.harmonium-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--brass-light) 0%, var(--brass-gold) 50%, var(--brass-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.04em;
+  text-shadow: none;
+}
+
+.harmonium-header p {
+  font-size: clamp(0.75rem, 2vw, 0.9rem);
+  color: var(--text-muted);
+  margin-top: 6px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Body ---------- */
+.harmonium-body {
+  width: 100%;
+  max-width: 1100px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.012) 0px,
+      rgba(255,255,255,0.012) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    linear-gradient(180deg, var(--wood-light) 0%, var(--wood-mid) 40%, var(--wood-dark) 100%);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-body);
+  border: 2px solid var(--brass-dark);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Top decorative strip */
+.harmonium-body::before {
+  content: '';
+  display: block;
+  height: 10px;
+  background: linear-gradient(90deg, var(--brass-dark), var(--brass-light), var(--brass-gold), var(--brass-light), var(--brass-dark));
+}
+
+/* Bottom decorative strip */
+.harmonium-body::after {
+  content: '';
+  display: block;
+  height: 8px;
+  background: linear-gradient(90deg, var(--brass-dark), var(--brass-light), var(--brass-gold), var(--brass-light), var(--brass-dark));
+}
+
+.harmonium-inner {
+  padding: 16px 20px 8px;
+}
+
+/* ---------- Decorative grilles ---------- */
+.harmonium-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 6px);
+  height: 40px;
+  gap: 3px;
+  margin: 8px 0;
+  overflow: hidden;
+  opacity: 0.6;
+}
+
+.harmonium-grille-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brass-dark);
+  box-shadow: 0 0 2px rgba(0,0,0,0.8);
+}
+
+/* ---------- Brand plate ---------- */
+.harmonium-brand {
+  text-align: center;
+  padding: 6px 0 10px;
+}
+
+.harmonium-brand-plate {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--brass-dark), var(--brass-gold), var(--brass-light), var(--brass-gold), var(--brass-dark));
+  border-radius: var(--radius-sm);
+  padding: 3px 2px;
+}
+
+.harmonium-brand-inner {
+  background: var(--wood-dark);
+  border-radius: calc(var(--radius-sm) - 2px);
+  padding: 4px 20px;
+}
+
+.harmonium-brand span {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.7rem, 2vw, 1rem);
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--brass-light), var(--brass-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}

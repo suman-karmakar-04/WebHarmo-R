@@ -1,0 +1,217 @@
+/* ================================
+   Control Panel
+================================ */
+.control-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px 32px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.15) 100%);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(var(--brass-dark, 138,104,32), 0.3);
+  margin: 4px 0 8px;
+}
+
+/* -------- Control Group -------- */
+.ctrl-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.ctrl-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* -------- Volume Knob -------- */
+.knob-wrapper {
+  position: relative;
+  width: 52px;
+  height: 52px;
+}
+
+.knob-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--brass-dark) 0deg,
+    var(--brass-gold) var(--knob-deg, 180deg),
+    rgba(255,255,255,0.08) var(--knob-deg, 180deg),
+    rgba(255,255,255,0.04) 360deg
+  );
+  box-shadow:
+    0 0 0 3px var(--wood-dark),
+    0 0 0 4px var(--brass-dark),
+    0 4px 12px rgba(0,0,0,0.6);
+}
+
+.knob-face {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3A2010, #1A0804);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: grabbing;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.knob-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--brass-gold);
+  box-shadow: 0 0 4px var(--brass-gold);
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.knob-value {
+  font-size: 0.65rem;
+  color: var(--brass-gold);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+/* -------- Toggle Switch -------- */
+.toggle-switch {
+  position: relative;
+  width: 46px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.toggle-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: background var(--trans-med), border-color var(--trans-med);
+  box-shadow: var(--shadow-inset);
+}
+
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  transition: transform var(--trans-med), background var(--trans-med), box-shadow var(--trans-med);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: linear-gradient(135deg, var(--brass-dark), var(--brass-gold));
+  border-color: var(--brass-gold);
+}
+
+.toggle-switch input:checked + .toggle-slider::after {
+  transform: translateX(22px);
+  background: white;
+  box-shadow: 0 0 6px var(--brass-gold);
+}
+
+/* -------- Octave Buttons -------- */
+.octave-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.octave-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brass-dark);
+  background: rgba(255,255,255,0.04);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--trans-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.octave-btn:hover {
+  background: var(--brass-dark);
+  color: var(--brass-light);
+  border-color: var(--brass-gold);
+}
+
+.octave-btn.active {
+  background: linear-gradient(135deg, var(--brass-dark), var(--brass-gold));
+  color: #1A0804;
+  border-color: var(--brass-light);
+  box-shadow: 0 0 8px rgba(var(--active-glow-rgb), 0.3);
+}
+
+/* -------- Keyboard shortcuts hint -------- */
+.keyboard-hint {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 4px 0 2px;
+}
+
+.keyboard-hint kbd {
+  display: inline-block;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-size: 0.68rem;
+  font-family: 'Inter', monospace;
+  color: var(--text-light);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.4);
+  margin: 0 1px;
+}
+
+/* -------- Active note display -------- */
+.active-notes-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-height: 28px;
+}
+
+.active-note-chip {
+  background: rgba(var(--active-glow-rgb), 0.15);
+  border: 1px solid rgba(var(--active-glow-rgb), 0.4);
+  color: var(--active-glow);
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  animation: chip-in 120ms ease both;
+}
+
+@keyframes chip-in {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}

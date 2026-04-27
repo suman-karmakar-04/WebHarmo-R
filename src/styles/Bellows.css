@@ -1,0 +1,102 @@
+/* ================================
+   Bellows Animation
+================================ */
+.bellows-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 8px 0;
+  position: relative;
+}
+
+.bellows-end {
+  width: 20px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--wood-highlight), var(--wood-mid));
+  border: 1px solid var(--brass-dark);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  flex-shrink: 0;
+  transition: height var(--trans-slow) ease-in-out;
+}
+
+.bellows-folds {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1;
+  max-width: 280px;
+  height: 60px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.bellows-fold {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--trans-slow);
+}
+
+.bellows-fold-ridge {
+  flex: 1;
+  border-left: 2px solid var(--brass-dark);
+  background: linear-gradient(90deg,
+    var(--wood-dark) 0%,
+    var(--wood-mid) 30%,
+    var(--wood-light) 50%,
+    var(--wood-mid) 70%,
+    var(--wood-dark) 100%
+  );
+  transition: all var(--trans-slow);
+}
+
+/* Playing state – bellows pulse */
+.bellows-wrapper.playing .bellows-fold-ridge {
+  animation: bellow-pump 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes bellow-pump {
+  from {
+    background: linear-gradient(90deg,
+      var(--wood-dark) 0%,
+      var(--wood-mid) 30%,
+      var(--wood-light) 50%,
+      var(--wood-mid) 70%,
+      var(--wood-dark) 100%
+    );
+    transform: scaleX(1);
+  }
+  to {
+    background: linear-gradient(90deg,
+      #5A2010 0%,
+      #8A4020 30%,
+      #C06030 50%,
+      #8A4020 70%,
+      #5A2010 100%
+    );
+    transform: scaleX(1.06);
+  }
+}
+
+.bellows-status {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  transition: color var(--trans-med);
+}
+
+.bellows-status.playing {
+  color: var(--brass-gold);
+  animation: status-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes status-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
